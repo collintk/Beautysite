@@ -118,7 +118,7 @@
   /* phones: two products per row, tighter spacing */
   @media(max-width:599px){
     .hero{padding:28px 0 20px}
-    .hero-art{height:200px;font-size:3.6rem}
+    .hero-art{height:240px;font-size:3.6rem}
     h2{font-size:1.35rem;margin-top:28px}
     .grid{grid-template-columns:repeat(2,1fr);gap:10px}
     .thumb{height:110px;font-size:2.6rem}
@@ -145,8 +145,11 @@
   @media(min-width:760px){.mv{grid-template-columns:1fr 2px 1fr;gap:28px}.mv-line{display:block}.mv-card.vision{margin-top:48px}}
   .team{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
   .member{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:6px}
-  .avatar{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.2rem;color:var(--brand-dark);background:var(--soft);margin-bottom:6px}
-  .member.lead .avatar{background:var(--brand);color:#fff}
+  .portrait{position:relative;width:100%;aspect-ratio:4/5;max-height:300px;margin:0 0 8px;border-radius:14px;overflow:hidden;background:var(--soft);display:grid;place-items:center}
+  .member.lead .portrait{background:#efd0c4}
+  .portrait svg{width:42%;color:#d9b3a8}
+  .member.lead .portrait svg{color:var(--brand)}
+  .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
   .member small{color:var(--brand);font-weight:700}
   .member p{color:var(--muted);font-size:.9rem}
   /* each section enters in its own way; only runs when JS is on and motion is allowed */
@@ -196,14 +199,12 @@
       <div data-reveal="rise" style="--d:.4s"><a class="btn" href="#shop">Shop now</a><a class="btn ghost" href="#how">How it works</a>
       <div class="trust"><span>✔ Secure checkout</span><span>✔ Delivery across Kampala</span><span>✔ Pay with MTN MoMo or Airtel Money</span></div></div>
     </div>
-    <!-- Replace the <span> with: <img src="images/hero.webp" alt="Hand holding a tube of Scaremoval ointment" width="1200" height="1000"> -->
-    <figure class="hero-art ph" data-reveal="blur" style="--d:.15s"><span>Hero photo: the ointment in someone's hand, or being applied to skin (about 1200 × 1000 px)</span></figure>
+    <figure class="hero-art ph" data-reveal="blur" style="--d:.15s"><img src="images/hero.webp" alt="Smiling woman in a soft robe holding a cream ointment tube" width="1200" height="1004" fetchpriority="high" style="object-position:45% 40%"></figure>
   </section>
 
   <section class="wrap" id="about">
     <h2 data-reveal="blur">Why we exist</h2>
-    <!-- Replace the <span> with: <img src="images/about.webp" alt="Describe the photo" width="1600" height="600" loading="lazy"> -->
-    <figure class="ph wide" data-reveal="iris"><span>Wide lifestyle photo: relaxed, confident people (about 1600 × 600 px)</span></figure>
+    <figure class="ph wide" data-reveal="iris"><img src="images/about.webp" alt="Three smiling young adults with glowing skin relaxing together" width="1600" height="600" loading="lazy" style="object-position:85% 30%"></figure>
     <div class="mv">
       <article class="mv-card" data-reveal="left"><h3>Our mission</h3><p>To give everyone in Uganda gentle, pleasant skin and scar care they can order from home, backed by honest advice from people who listen.</p></article>
       <span class="mv-line" data-reveal="grow" style="--d:.2s" aria-hidden="true"></span>
@@ -220,8 +221,7 @@
 
   <section class="wrap">
     <div class="cta" data-reveal="iris">
-      <!-- Replace the <span> with: <img src="images/consult.webp" alt="Describe the photo" width="600" height="450" loading="lazy"> -->
-      <figure class="ph"><span>Consultation photo: a friendly chat, in person or on a phone (about 600 × 450 px)</span></figure>
+      <figure class="ph"><img src="images/consult.webp" alt="Skin care consultant listening warmly to a client across a table" width="800" height="600" loading="lazy" style="object-position:55% 30%"></figure>
       <div>
         <h2>Have a scar you'd like advice on?</h2>
         <p>Book a consultation and tell us about your scar: what it looks like, where it is and how long you've had it. We'll suggest the right flavour and how to use the ointment.</p>
@@ -242,12 +242,12 @@
     <h2 data-reveal="wipe">Meet the team</h2>
     <p class="sub" data-reveal="rise">The people who make, advise on and deliver your ointment.</p>
     <div class="team">
-      <article class="member lead" data-reveal="wipe" style="--d:0.0s"><div class="avatar">CE</div><small>Chief executive officer (CEO)</small><h3>Your name here</h3><p>Leads the company, sets its direction and builds partnerships with pharmacies and clinics.</p></article>
-      <article class="member lead" data-reveal="wipe" style="--d:0.1s"><div class="avatar">HC</div><small>Head consultant</small><h3>Your name here</h3><p>Runs scar consultations and decides which flavour and routine suits each client.</p></article>
-      <article class="member " data-reveal="wipe" style="--d:0.2s"><div class="avatar">SC</div><small>Skin care specialist</small><h3>Your name here</h3><p>A qualified pharmacist or dermatology nurse who checks product safety and advises on sensitive cases.</p></article>
-      <article class="member " data-reveal="wipe" style="--d:0.3s"><div class="avatar">CC</div><small>Customer care lead</small><h3>Your name here</h3><p>Answers WhatsApp, phone and email questions and follows up after every consultation.</p></article>
-      <article class="member " data-reveal="wipe" style="--d:0.4s"><div class="avatar">OP</div><small>Orders &amp; delivery coordinator</small><h3>Your name here</h3><p>Packs orders, tracks payments and arranges delivery across Kampala.</p></article>
-      <article class="member " data-reveal="wipe" style="--d:0.5s"><div class="avatar">MK</div><small>Marketing &amp; social media</small><h3>Your name here</h3><p>Shares skin care tips, client stories and new flavours online.</p></article>
+      <article class="member lead" data-reveal="wipe" style="--d:0.0s"><figure class="portrait"><!-- Portrait: delete the svg and add <img src="images/team-ceo.webp" alt="Name, role" loading="lazy"> --><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="24" r="12" fill="currentColor"/><path d="M10 60c0-13 10-20 22-20s22 7 22 20z" fill="currentColor"/></svg></figure><small>Chief executive officer (CEO)</small><h3>Your name here</h3><p>Leads the company, sets its direction and builds partnerships with pharmacies and clinics.</p></article>
+      <article class="member lead" data-reveal="wipe" style="--d:0.1s"><figure class="portrait"><!-- Portrait: delete the svg and add <img src="images/team-head-consultant.webp" alt="Name, role" loading="lazy"> --><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="24" r="12" fill="currentColor"/><path d="M10 60c0-13 10-20 22-20s22 7 22 20z" fill="currentColor"/></svg></figure><small>Head consultant</small><h3>Your name here</h3><p>Runs scar consultations and decides which flavour and routine suits each client.</p></article>
+      <article class="member " data-reveal="wipe" style="--d:0.2s"><figure class="portrait"><!-- Portrait: delete the svg and add <img src="images/team-skin-specialist.webp" alt="Name, role" loading="lazy"> --><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="24" r="12" fill="currentColor"/><path d="M10 60c0-13 10-20 22-20s22 7 22 20z" fill="currentColor"/></svg></figure><small>Skin care specialist</small><h3>Your name here</h3><p>A qualified pharmacist or dermatology nurse who checks product safety and advises on sensitive cases.</p></article>
+      <article class="member " data-reveal="wipe" style="--d:0.3s"><figure class="portrait"><!-- Portrait: delete the svg and add <img src="images/team-customer-care.webp" alt="Name, role" loading="lazy"> --><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="24" r="12" fill="currentColor"/><path d="M10 60c0-13 10-20 22-20s22 7 22 20z" fill="currentColor"/></svg></figure><small>Customer care lead</small><h3>Your name here</h3><p>Answers WhatsApp, phone and email questions and follows up after every consultation.</p></article>
+      <article class="member " data-reveal="wipe" style="--d:0.4s"><figure class="portrait"><!-- Portrait: delete the svg and add <img src="images/team-orders.webp" alt="Name, role" loading="lazy"> --><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="24" r="12" fill="currentColor"/><path d="M10 60c0-13 10-20 22-20s22 7 22 20z" fill="currentColor"/></svg></figure><small>Orders &amp; delivery coordinator</small><h3>Your name here</h3><p>Packs orders, tracks payments and arranges delivery across Kampala.</p></article>
+      <article class="member " data-reveal="wipe" style="--d:0.5s"><figure class="portrait"><!-- Portrait: delete the svg and add <img src="images/team-marketing.webp" alt="Name, role" loading="lazy"> --><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="24" r="12" fill="currentColor"/><path d="M10 60c0-13 10-20 22-20s22 7 22 20z" fill="currentColor"/></svg></figure><small>Marketing &amp; social media</small><h3>Your name here</h3><p>Shares skin care tips, client stories and new flavours online.</p></article>
     </div>
   </section>
 </main>
