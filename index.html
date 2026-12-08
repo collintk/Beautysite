@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2a7ab8">
+<meta name="theme-color" content="#9a5f6b">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Glow &amp; Co | Soothing Ointment</title>
+<title>Scaremoval | Soothing Ointment</title>
 <meta name="description" content="Soothing skin ointment in your choice of flavour. Pay with Visa, Mastercard, MTN MoMo or Airtel Money.">
 <style>
   :root{
-    --bg:#f4f9fd; --ink:#1f2a33; --muted:#5f7384; --brand:#2a7ab8; --brand-dark:#1d5f93;
-    --soft:#e1effa; --card:#ffffff; --line:#d6e6f2; --ok:#2f7d4f;
+    --bg:#fbf5f2; --ink:#3d2c2e; --muted:#7a6466; --brand:#9a5f6b; --brand-dark:#7e4955;
+    --soft:#f3e1da; --card:#ffffff; --line:#ecdad2; --ok:#2f7d4f;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
   a{color:inherit}
   .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
-  header{position:sticky;top:0;z-index:20;background:rgba(244,249,253,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header{position:sticky;top:0;z-index:20;background:rgba(251,245,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:60px}
   .logo{font-weight:800;font-size:1.25rem;letter-spacing:.3px;text-decoration:none}
   .logo span{color:var(--brand)}
@@ -31,7 +31,7 @@
   .btn{display:inline-block;background:var(--brand);color:#fff;border:0;border-radius:12px;padding:13px 24px;font-size:1rem;font-weight:700;cursor:pointer;text-decoration:none}
   .btn:hover{background:var(--brand-dark)}
   .btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand);margin-left:8px}
-  .hero-art{height:260px;border-radius:24px;background:radial-gradient(circle at 30% 30%,#bfe0f7,transparent 55%),radial-gradient(circle at 75% 70%,#d3ecf5,transparent 55%),var(--soft);display:flex;align-items:center;justify-content:center;font-size:5rem;gap:10px}
+  .hero-art{height:260px;border-radius:24px;background:radial-gradient(circle at 30% 30%,#efd0c4,transparent 55%),radial-gradient(circle at 75% 70%,#f6e2d8,transparent 55%),var(--soft);display:flex;align-items:center;justify-content:center;font-size:5rem;gap:10px}
   @media(min-width:760px){.hero{grid-template-columns:1.1fr .9fr}.hero-art{height:340px}}
   .trust{display:flex;flex-wrap:wrap;gap:10px 22px;padding:14px 0 6px;color:var(--muted);font-size:.9rem}
   h2{font-size:1.6rem;margin:36px 0 6px}
@@ -93,10 +93,13 @@
   body{-webkit-tap-highlight-color:transparent;overflow-x:hidden}
   body.lock{overflow:hidden}
   img,svg{max-width:100%}
+  /* comfortable touch targets */
   button,.btn,.chip{touch-action:manipulation;min-height:44px}
   .qty button,.x{min-width:44px;min-height:44px}
   .cart-btn{min-height:44px}
+  /* 16px inputs stop iOS from zooming in when a field is tapped */
   .checkout input{font-size:16px;min-height:46px}
+  /* notches / home bars */
   header .nav{padding-top:env(safe-area-inset-top);height:calc(60px + env(safe-area-inset-top))}
   .wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
   .drawer{height:100vh;height:100dvh;overscroll-behavior:contain}
@@ -105,16 +108,28 @@
   .toast{bottom:calc(20px + env(safe-area-inset-bottom));max-width:90vw;text-align:center}
   .hero .btn{margin:0 8px 8px 0}
   .btn.ghost{margin-left:0}
+  /* hover effects only on devices that really hover (avoids "stuck" hover on phones) */
   @media(hover:none){.add:hover{background:#fff;color:var(--brand)}.btn:hover{background:var(--brand)}}
+  /* large screens */
   @media(min-width:1100px){.wrap{max-width:1180px}.grid{grid-template-columns:repeat(4,1fr)}}
+  /* tablets */
   @media(min-width:600px) and (max-width:1099px){.grid{grid-template-columns:repeat(3,1fr)}}
+  /* phones: two products per row, tighter spacing */
   @media(max-width:599px){
-    .hero{padding:28px 0 20px}.hero-art{height:200px;font-size:3.6rem}
-    h2{font-size:1.35rem;margin-top:28px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}
-    .thumb{height:110px;font-size:2.6rem}.card .body{padding:10px}.card h3{font-size:.92rem}
-    .card .desc{font-size:.78rem}.price{font-size:.92rem}.drawer{width:100%}
-    .filters{flex-wrap:nowrap;overflow-x:auto;margin-right:-16px;padding-right:16px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}
-    .chip{white-space:nowrap}.trust{flex-direction:column;gap:4px}
+    .hero{padding:28px 0 20px}
+    .hero-art{height:200px;font-size:3.6rem}
+    h2{font-size:1.35rem;margin-top:28px}
+    .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+    .thumb{height:110px;font-size:2.6rem}
+    .card .body{padding:10px}
+    .card h3{font-size:.92rem}
+    .card .desc{font-size:.78rem}
+    .price{font-size:.92rem}
+    .drawer{width:100%}
+    .filters{flex-wrap:nowrap;overflow-x:auto;margin-right:-16px;padding-right:16px;scrollbar-width:none}
+    .filters::-webkit-scrollbar{display:none}
+    .chip{white-space:nowrap}
+    .trust{flex-direction:column;gap:4px}
   }
 
   /* ===== About, team and scroll motion ===== */
@@ -124,7 +139,7 @@
   .mv-card h3{font-size:1rem;color:var(--brand);margin-bottom:10px}
   .mv-card p{font-size:clamp(1.1rem,2.4vw,1.35rem);line-height:1.45;max-width:38ch}
   .mv-card.vision{background:var(--brand);border-color:var(--brand);color:#fff}
-  .mv-card.vision h3{color:#cfe6f7}
+  .mv-card.vision h3{color:#f3d9d1}
   .mv-line{display:none;background:var(--line);transform-origin:50% 0}
   @media(min-width:760px){.mv{grid-template-columns:1fr 2px 1fr;gap:28px}.mv-line{display:block}.mv-card.vision{margin-top:48px}}
   .team{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
@@ -133,6 +148,7 @@
   .member.lead .avatar{background:var(--brand);color:#fff}
   .member small{color:var(--brand);font-weight:700}
   .member p{color:var(--muted);font-size:.9rem}
+  /* each section enters in its own way; only runs when JS is on and motion is allowed */
   .js [data-reveal]{opacity:0;transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1),clip-path 1s cubic-bezier(.7,0,.2,1),filter .8s ease;transition-delay:var(--d,0s)}
   .js [data-reveal=left]{transform:translateX(-70px)}
   .js [data-reveal=right]{transform:translateX(70px)}
@@ -145,7 +161,8 @@
   .js [data-reveal].in{opacity:1;transform:none;filter:none;clip-path:circle(150% at 50% 40%)}
   .js [data-reveal=wipe].in{clip-path:inset(0 0 0 0)}
   @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-  .ph{position:relative;overflow:hidden;border-radius:24px;border:2px dashed #a9cbe6;background:repeating-linear-gradient(135deg,var(--soft) 0 14px,#eaf4fc 14px 28px);display:grid;place-items:center;text-align:center;padding:16px;margin:0}
+  /* ===== Image placeholders: put an <img> inside each .ph figure and delete its <span> ===== */
+  .ph{position:relative;overflow:hidden;border-radius:24px;border:2px dashed #d9b3a8;background:repeating-linear-gradient(135deg,var(--soft) 0 14px,#f8ebe6 14px 28px);display:grid;place-items:center;text-align:center;padding:16px;margin:0}
   .ph span{font-size:.85rem;color:var(--brand-dark);font-weight:600;max-width:28ch}
   .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .ph:has(img){border:0;padding:0}
@@ -160,7 +177,7 @@
 <div class="progress" aria-hidden="true"></div>
 <header>
   <div class="wrap nav">
-    <a class="logo" href="#top">Glow<span>&amp;</span>Co</a>
+    <a class="logo" href="#top">Scar<span>emoval</span></a>
     <div class="nav-r">
       <a class="nav-link" href="#about">About</a>
       <a class="nav-link" href="consult.html">Consultation</a>
@@ -177,11 +194,13 @@
       <div data-reveal="rise" style="--d:.4s"><a class="btn" href="#shop">Shop now</a><a class="btn ghost" href="#how">How it works</a>
       <div class="trust"><span>✔ Secure checkout</span><span>✔ Delivery across Kampala</span><span>✔ Pay with MTN MoMo or Airtel Money</span></div></div>
     </div>
+    <!-- Replace the <span> with: <img src="images/hero.webp" alt="Hand holding a tube of Scaremoval ointment" width="1200" height="1000"> -->
     <figure class="hero-art ph" data-reveal="blur" style="--d:.15s"><span>Hero photo: the ointment in someone's hand, or being applied to skin (about 1200 × 1000 px)</span></figure>
   </section>
 
   <section class="wrap" id="about">
     <h2 data-reveal="blur">Why we exist</h2>
+    <!-- Replace the <span> with: <img src="images/about.webp" alt="Describe the photo" width="1600" height="600" loading="lazy"> -->
     <figure class="ph wide" data-reveal="iris"><span>Wide lifestyle photo: relaxed, confident people (about 1600 × 600 px)</span></figure>
     <div class="mv">
       <article class="mv-card" data-reveal="left"><h3>Our mission</h3><p>To give everyone in Uganda gentle, pleasant skin and scar care they can order from home, backed by honest advice from people who listen.</p></article>
@@ -199,6 +218,7 @@
 
   <section class="wrap">
     <div class="cta" data-reveal="iris">
+      <!-- Replace the <span> with: <img src="images/consult.webp" alt="Describe the photo" width="600" height="450" loading="lazy"> -->
       <figure class="ph"><span>Consultation photo: a friendly chat, in person or on a phone (about 600 × 450 px)</span></figure>
       <div>
         <h2>Have a scar you'd like advice on?</h2>
@@ -232,7 +252,7 @@
 
 <footer>
   <div class="wrap">
-    <strong>Glow&amp;Co</strong> · Kampala, Uganda<br>
+    <strong>Scaremoval</strong> · Kampala, Uganda<br>
     <span>Phone / WhatsApp: <a href="https://wa.me/256700000000">+256 700 000 000</a> · Email: hello@yourshop.example</span>
     <div class="pay-badges">
       <span class="badge visa">VISA</span><span class="badge mc">Mastercard</span>
@@ -262,28 +282,42 @@
 
 <script src="https://checkout.flutterwave.com/v3.js"></script>
 <script>
+/* =========================================================
+   1. SETTINGS: edit these
+   ========================================================= */
 const CONFIG = {
+  // Your Flutterwave PUBLIC key (starts with FLWPUBK_). Leave empty to run in demo mode.
   FLW_PUBLIC_KEY: "",
+  // "pesapal" (needs server.js running) or "flutterwave" (works without a server)
   PROVIDER: "flutterwave",
   CURRENCY: "UGX",
-  BUSINESS_NAME: "Glow&Co",
-  LOGO_URL: "",
-  DELIVERY_FEE: 0
+  BUSINESS_NAME: "Scaremoval",
+  LOGO_URL: "",              // optional https link to your logo
+  DELIVERY_FEE: 0            // set e.g. 5000 to add delivery to every order
 };
 
+/* =========================================================
+   2. PRODUCTS: edit/add your own
+   ========================================================= */
+// Same ointment, one entry per flavour. The flavour names, prices and descriptions below are
+// PLACEHOLDERS: replace them with your real ones. Keep the ids and prices identical to CATALOG in server.js.
 const PRODUCTS = [
-  {id:1, name:"Soothing Ointment: Lavender", cat:"Ointment", price:25000, emoji:"💜", bg:"#e8eefb", desc:"Calm, floral lavender flavour."},
-  {id:2, name:"Soothing Ointment: Mint", cat:"Ointment", price:25000, emoji:"🌿", bg:"#dff3ee", desc:"Fresh, cooling mint flavour."},
-  {id:3, name:"Soothing Ointment: Vanilla", cat:"Ointment", price:25000, emoji:"🍦", bg:"#eaf6fd", desc:"Soft, sweet vanilla flavour."},
-  {id:4, name:"Soothing Ointment: Honey", cat:"Ointment", price:25000, emoji:"🍯", bg:"#dcecf9", desc:"Warm, golden honey flavour."},
-  {id:5, name:"Soothing Ointment: Coconut", cat:"Ointment", price:25000, emoji:"🥥", bg:"#e4f1fb", desc:"Creamy, tropical coconut flavour."},
-  {id:6, name:"Soothing Ointment: Citrus", cat:"Ointment", price:25000, emoji:"🍊", bg:"#d3e6f6", desc:"Bright, zesty citrus flavour."}
+  {id:1, name:"Soothing Ointment: Lavender", cat:"Ointment", price:25000, emoji:"💜", bg:"#efe4ee", desc:"Calm, floral lavender flavour."},
+  {id:2, name:"Soothing Ointment: Mint", cat:"Ointment", price:25000, emoji:"🌿", bg:"#e5eee6", desc:"Fresh, cooling mint flavour."},
+  {id:3, name:"Soothing Ointment: Vanilla", cat:"Ointment", price:25000, emoji:"🍦", bg:"#f8eedf", desc:"Soft, sweet vanilla flavour."},
+  {id:4, name:"Soothing Ointment: Honey", cat:"Ointment", price:25000, emoji:"🍯", bg:"#f6e4cc", desc:"Warm, golden honey flavour."},
+  {id:5, name:"Soothing Ointment: Coconut", cat:"Ointment", price:25000, emoji:"🥥", bg:"#f3ece6", desc:"Creamy, tropical coconut flavour."},
+  {id:6, name:"Soothing Ointment: Citrus", cat:"Ointment", price:25000, emoji:"🍊", bg:"#fbe3d3", desc:"Bright, zesty citrus flavour."}
 ];
 
+/* =========================================================
+   3. APP CODE
+   ========================================================= */
 const $ = id => document.getElementById(id);
 const fmt = n => CONFIG.CURRENCY + " " + n.toLocaleString("en-US");
 let cart = {};
 try { cart = JSON.parse(localStorage.getItem("cart") || "{}"); } catch(e){}
+// drop anything saved from an older catalogue so the cart never points at a product that no longer exists
 Object.keys(cart).forEach(id => { if(!PRODUCTS.some(p => p.id == id)) delete cart[id]; });
 let activeCat = "All";
 
@@ -292,13 +326,14 @@ function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("sho
 
 function renderFilters(){
   const cats = ["All", ...new Set(PRODUCTS.map(p=>p.cat))];
+  // Only one product type, so category chips are not needed (they appear automatically if you add more types)
   if(cats.length <= 2){ $("filters").innerHTML = ""; $("filters").style.display = "none"; return; }
   $("filters").style.display = "";
   $("filters").innerHTML = cats.map(c=>`<button class="chip ${c===activeCat?"on":""}" data-cat="${c}">${c}</button>`).join("");
   $("filters").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;renderFilters();renderGrid();});
 }
 function renderGrid(){
-  const list = PRODUCTS.filter(p=>activeCat=== "All"||p.cat===activeCat);
+  const list = PRODUCTS.filter(p=>activeCat==="All"||p.cat===activeCat);
   $("grid").innerHTML = list.map((p,i)=>`
     <article class="card" data-reveal="rise" style="--d:${(i%4)*80}ms">
       <div class="thumb" style="background:${p.bg}">${p.emoji}</div>
@@ -338,7 +373,7 @@ function openCart(){
   $("drawer").classList.add("open"); $("overlay").classList.add("open"); document.body.classList.add("lock");
 }
 function closeCart(){ $("drawer").classList.remove("open"); $("overlay").classList.remove("open"); document.body.classList.remove("lock"); }
-document.addEventListener("keydown", e => { if(e.key=== "Escape") closeCart(); });
+document.addEventListener("keydown", e => { if(e.key==="Escape") closeCart(); });
 $("openCart").onclick = openCart; $("closeCart").onclick = closeCart; $("overlay").onclick = closeCart;
 
 function showSuccess(){
@@ -356,6 +391,7 @@ $("payBtn").onclick = () => {
   const order = { txRef, amount, items: Object.entries(cart).map(([id,q])=>({id:+id, qty:q})), customer:{name,phone,email,addr} };
 
   if(CONFIG.PROVIDER === "pesapal"){
+    // The server calculates the price itself and returns Pesapal's secure payment page address.
     $("payBtn").disabled = true; $("payBtn").textContent = "Redirecting…";
     fetch("/api/checkout", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(order) })
       .then(r => r.json())
@@ -365,6 +401,7 @@ $("payBtn").onclick = () => {
   }
 
   if(!CONFIG.FLW_PUBLIC_KEY){
+    // DEMO MODE: no real payment is taken.
     console.log("Demo order (no payment taken):", order);
     alert("Demo mode: no payment was taken.\n\nAdd your Flutterwave public key in CONFIG.FLW_PUBLIC_KEY to accept real payments.\n\nOrder total: " + fmt(amount));
     return;
@@ -375,17 +412,21 @@ $("payBtn").onclick = () => {
     tx_ref: txRef,
     amount: amount,
     currency: CONFIG.CURRENCY,
-    payment_options: "card, mobilemoneyuganda",
+    payment_options: "card, mobilemoneyuganda",   // Visa/Mastercard + MTN/Airtel mobile money
     customer: { email, phone_number: phone, name },
     meta: { address: addr, items: JSON.stringify(order.items) },
     customizations: { title: CONFIG.BUSINESS_NAME, description: "Ointment order", logo: CONFIG.LOGO_URL },
-    callback: function(resp){ if(resp.status === "successful" || resp.status === "completed"){ showSuccess(); } },
-    onclose: function(){ }
+    callback: function(resp){
+      // IMPORTANT: confirm this payment on your server (or in your Flutterwave dashboard) before shipping goods.
+      if(resp.status === "successful" || resp.status === "completed"){ showSuccess(); }
+    },
+    onclose: function(){ /* customer closed the payment window */ }
   });
 };
 
 renderFilters(); renderGrid(); renderCart();
 
+// Returning from Pesapal: ask the server (which asked Pesapal) whether the order was really paid
 (function(){
   const ref = new URLSearchParams(location.search).get("ref");
   if(!ref) return;
@@ -397,6 +438,9 @@ renderFilters(); renderGrid(); renderCart();
   }).catch(() => {});
 })();
 
+/* =========================================================
+   4. SCROLL MOTION: reveals + progress bar
+   ========================================================= */
 (function(){
   const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
     if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
