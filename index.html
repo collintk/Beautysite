@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a7ab8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Glow &amp; Co | Soothing Ointment</title>
+<meta name="description" content="Soothing skin ointment in your choice of flavour. Pay with Visa, Mastercard, MTN MoMo or Airtel Money.">
+<style>
+  :root{
+    --bg:#f4f9fd; --ink:#1f2a33; --muted:#5f7384; --brand:#2a7ab8; --brand-dark:#1d5f93;
+    --soft:#e1effa; --card:#ffffff; --line:#d6e6f2; --ok:#2f7d4f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+  header{position:sticky;top:0;z-index:20;background:rgba(244,249,253,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-weight:800;font-size:1.25rem;letter-spacing:.3px;text-decoration:none}
+  .logo span{color:var(--brand)}
+  .cart-btn{position:relative;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-size:.95rem;cursor:pointer;font-weight:600}
+  .cart-btn .count{background:var(--brand);color:#fff;border-radius:999px;padding:1px 8px;margin-left:6px;font-size:.8rem}
+  .hero{padding:56px 0 40px;display:grid;gap:28px;align-items:center}
+  .hero h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.1;font-weight:800}
+  .hero h1 em{font-style:normal;color:var(--brand)}
+  .hero p{color:var(--muted);margin:14px 0 22px;max-width:46ch;font-size:1.05rem}
+  .btn{display:inline-block;background:var(--brand);color:#fff;border:0;border-radius:12px;padding:13px 24px;font-size:1rem;font-weight:700;cursor:pointer;text-decoration:none}
+  .btn:hover{background:var(--brand-dark)}
+  .btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand);margin-left:8px}
+  .hero-art{height:260px;border-radius:24px;background:radial-gradient(circle at 30% 30%,#bfe0f7,transparent 55%),radial-gradient(circle at 75% 70%,#d3ecf5,transparent 55%),var(--soft);display:flex;align-items:center;justify-content:center;font-size:5rem;gap:10px}
+  @media(min-width:760px){.hero{grid-template-columns:1.1fr .9fr}.hero-art{height:340px}}
+  .trust{display:flex;flex-wrap:wrap;gap:10px 22px;padding:14px 0 6px;color:var(--muted);font-size:.9rem}
+  h2{font-size:1.6rem;margin:36px 0 6px}
+  .sub{color:var(--muted);margin-bottom:18px}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:.9rem}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+  .thumb{height:150px;display:flex;align-items:center;justify-content:center;font-size:3.4rem}
+  .card .body{padding:14px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .card h3{font-size:1rem}
+  .card .desc{color:var(--muted);font-size:.85rem;flex:1}
+  .price{font-weight:800;margin-top:6px}
+  .add{margin-top:10px;width:100%;padding:10px;border-radius:10px;border:1px solid var(--brand);background:#fff;color:var(--brand);font-weight:700;cursor:pointer}
+  .add:hover{background:var(--brand);color:#fff}
+  .how{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:10px}
+  .how div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+  .how b{display:block;margin-bottom:4px}
+  footer{margin-top:56px;border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:.9rem}
+  .pay-badges{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .badge{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 10px;font-size:.8rem;font-weight:700;color:var(--ink)}
+  .badge.mtn{background:#ffcc00;border-color:#ffcc00}
+  .badge.airtel{background:#e40000;color:#fff;border-color:#e40000}
+  .badge.visa{color:#1a1f71}
+  .badge.mc{color:#eb001b}
+  /* cart drawer */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:.2s;z-index:30}
+  .overlay.open{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:#fff;z-index:40;transform:translateX(100%);transition:.25s;display:flex;flex-direction:column}
+  .drawer.open{transform:none}
+  .drawer header{position:static;padding:16px;display:flex;justify-content:space-between;align-items:center;background:#fff}
+  .drawer .items{flex:1;overflow:auto;padding:0 16px}
+  .line{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+  .line .em{font-size:1.8rem}
+  .line .meta{flex:1}
+  .line .meta small{color:var(--muted)}
+  .qty{display:flex;align-items:center;gap:6px}
+  .qty button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:1rem}
+  .x{border:0;background:none;cursor:pointer;color:var(--muted);font-size:1.3rem}
+  .empty{padding:40px 0;text-align:center;color:var(--muted)}
+  .checkout{padding:16px;border-top:1px solid var(--line);display:grid;gap:8px}
+  .checkout input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:.95rem}
+  .total{display:flex;justify-content:space-between;font-weight:800;font-size:1.1rem;margin:4px 0}
+  .note{font-size:.78rem;color:var(--muted);text-align:center}
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:.9rem;transition:.25s;z-index:60}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  .success{display:none;padding:24px 16px;text-align:center}
+  .success h3{color:var(--ok);margin-bottom:6px}
+  .nav-r{display:flex;align-items:center;gap:6px}
+  .nav-link{font-weight:600;text-decoration:none;color:var(--brand);padding:10px 8px;min-height:44px;display:inline-flex;align-items:center}
+  .cta{background:var(--soft);border:1px solid var(--line);border-radius:20px;padding:24px;margin-top:40px;display:grid;gap:12px;align-items:center}
+  .cta h2{margin:0}
+  .cta p{color:var(--muted)}
+  @media(min-width:700px){.cta{grid-template-columns:1fr auto}}
+
+  /* ===== Web + mobile compatibility ===== */
+  html{-webkit-text-size-adjust:100%}
+  body{-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+  body.lock{overflow:hidden}
+  img,svg{max-width:100%}
+  button,.btn,.chip{touch-action:manipulation;min-height:44px}
+  .qty button,.x{min-width:44px;min-height:44px}
+  .cart-btn{min-height:44px}
+  .checkout input{font-size:16px;min-height:46px}
+  header .nav{padding-top:env(safe-area-inset-top);height:calc(60px + env(safe-area-inset-top))}
+  .wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+  .drawer{height:100vh;height:100dvh;overscroll-behavior:contain}
+  .drawer .items{-webkit-overflow-scrolling:touch;min-height:100px}
+  .checkout{max-height:62vh;max-height:62dvh;overflow:auto;padding-bottom:max(16px,env(safe-area-inset-bottom))}
+  .toast{bottom:calc(20px + env(safe-area-inset-bottom));max-width:90vw;text-align:center}
+  .hero .btn{margin:0 8px 8px 0}
+  .btn.ghost{margin-left:0}
+  @media(hover:none){.add:hover{background:#fff;color:var(--brand)}.btn:hover{background:var(--brand)}}
+  @media(min-width:1100px){.wrap{max-width:1180px}.grid{grid-template-columns:repeat(4,1fr)}}
+  @media(min-width:600px) and (max-width:1099px){.grid{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:599px){
+    .hero{padding:28px 0 20px}.hero-art{height:200px;font-size:3.6rem}
+    h2{font-size:1.35rem;margin-top:28px}.grid{grid-template-columns:repeat(2,1fr);gap:10px}
+    .thumb{height:110px;font-size:2.6rem}.card .body{padding:10px}.card h3{font-size:.92rem}
+    .card .desc{font-size:.78rem}.price{font-size:.92rem}.drawer{width:100%}
+    .filters{flex-wrap:nowrap;overflow-x:auto;margin-right:-16px;padding-right:16px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}
+    .chip{white-space:nowrap}.trust{flex-direction:column;gap:4px}
+  }
+
+  /* ===== About, team and scroll motion ===== */
+  .progress{position:fixed;top:0;left:0;width:100%;height:3px;background:var(--brand);transform-origin:0 50%;transform:scaleX(var(--p,0));z-index:50;pointer-events:none}
+  .mv{display:grid;gap:18px;margin-top:14px}
+  .mv-card{border-radius:22px;padding:28px;border:1px solid var(--line);background:#fff}
+  .mv-card h3{font-size:1rem;color:var(--brand);margin-bottom:10px}
+  .mv-card p{font-size:clamp(1.1rem,2.4vw,1.35rem);line-height:1.45;max-width:38ch}
+  .mv-card.vision{background:var(--brand);border-color:var(--brand);color:#fff}
+  .mv-card.vision h3{color:#cfe6f7}
+  .mv-line{display:none;background:var(--line);transform-origin:50% 0}
+  @media(min-width:760px){.mv{grid-template-columns:1fr 2px 1fr;gap:28px}.mv-line{display:block}.mv-card.vision{margin-top:48px}}
+  .team{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+  .member{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:6px}
+  .avatar{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.2rem;color:var(--brand-dark);background:var(--soft);margin-bottom:6px}
+  .member.lead .avatar{background:var(--brand);color:#fff}
+  .member small{color:var(--brand);font-weight:700}
+  .member p{color:var(--muted);font-size:.9rem}
+  .js [data-reveal]{opacity:0;transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1),clip-path 1s cubic-bezier(.7,0,.2,1),filter .8s ease;transition-delay:var(--d,0s)}
+  .js [data-reveal=left]{transform:translateX(-70px)}
+  .js [data-reveal=right]{transform:translateX(70px)}
+  .js [data-reveal=rise]{transform:translateY(40px) scale(.96)}
+  .js [data-reveal=blur]{filter:blur(12px);transform:scale(1.05)}
+  .js [data-reveal=wipe]{opacity:1;clip-path:inset(0 100% 0 0)}
+  .js [data-reveal=iris]{clip-path:circle(0% at 50% 40%)}
+  .js [data-reveal=flip]{transform:perspective(900px) rotateX(22deg) translateY(30px);transform-origin:50% 100%}
+  .js [data-reveal=grow]{opacity:1;transform:scaleY(0)}
+  .js [data-reveal].in{opacity:1;transform:none;filter:none;clip-path:circle(150% at 50% 40%)}
+  .js [data-reveal=wipe].in{clip-path:inset(0 0 0 0)}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  .ph{position:relative;overflow:hidden;border-radius:24px;border:2px dashed #a9cbe6;background:repeating-linear-gradient(135deg,var(--soft) 0 14px,#eaf4fc 14px 28px);display:grid;place-items:center;text-align:center;padding:16px;margin:0}
+  .ph span{font-size:.85rem;color:var(--brand-dark);font-weight:600;max-width:28ch}
+  .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .ph:has(img){border:0;padding:0}
+  .ph.wide{height:220px;margin:14px 0 4px}
+  .cta .ph{height:170px;border-radius:16px}
+  @media(min-width:700px){.ph.wide{height:300px}.cta{grid-template-columns:minmax(160px,240px) 1fr auto}}
+</style>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"></div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">Glow<span>&amp;</span>Co</a>
+    <div class="nav-r">
+      <a class="nav-link" href="#about">About</a>
+      <a class="nav-link" href="consult.html">Consultation</a>
+      <button class="cart-btn" id="openCart" aria-label="Open cart">Cart <span class="count" id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <div>
+      <h1 data-reveal="wipe">One ointment, <em>your flavour</em>.</h1>
+      <p data-reveal="rise" style="--d:.25s">A gentle skin ointment for your everyday care routine, in flavours to suit you. Order online and pay securely with card or mobile money.</p>
+      <div data-reveal="rise" style="--d:.4s"><a class="btn" href="#shop">Shop now</a><a class="btn ghost" href="#how">How it works</a>
+      <div class="trust"><span>✔ Secure checkout</span><span>✔ Delivery across Kampala</span><span>✔ Pay with MTN MoMo or Airtel Money</span></div></div>
+    </div>
+    <figure class="hero-art ph" data-reveal="blur" style="--d:.15s"><span>Hero photo: the ointment in someone's hand, or being applied to skin (about 1200 × 1000 px)</span></figure>
+  </section>
+
+  <section class="wrap" id="about">
+    <h2 data-reveal="blur">Why we exist</h2>
+    <figure class="ph wide" data-reveal="iris"><span>Wide lifestyle photo: relaxed, confident people (about 1600 × 600 px)</span></figure>
+    <div class="mv">
+      <article class="mv-card" data-reveal="left"><h3>Our mission</h3><p>To give everyone in Uganda gentle, pleasant skin and scar care they can order from home, backed by honest advice from people who listen.</p></article>
+      <span class="mv-line" data-reveal="grow" style="--d:.2s" aria-hidden="true"></span>
+      <article class="mv-card vision" data-reveal="right" style="--d:.15s"><h3>Our vision</h3><p>An East Africa where no one has to feel self-conscious about their skin, and trusted care is only a message away.</p></article>
+    </div>
+  </section>
+
+  <section class="wrap" id="shop">
+    <h2 data-reveal="wipe">Choose your flavour</h2>
+    <p class="sub">The same ointment in six flavours. Prices are in Ugandan shillings (UGX).</p>
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="wrap">
+    <div class="cta" data-reveal="iris">
+      <figure class="ph"><span>Consultation photo: a friendly chat, in person or on a phone (about 600 × 450 px)</span></figure>
+      <div>
+        <h2>Have a scar you'd like advice on?</h2>
+        <p>Book a consultation and tell us about your scar: what it looks like, where it is and how long you've had it. We'll suggest the right flavour and how to use the ointment.</p>
+      </div>
+      <a class="btn" href="consult.html">Book a scar consultation</a>
+    </div>
+  </section>
+
+  <section class="wrap" id="how">
+    <h2 data-reveal="wipe">How ordering works</h2>
+    <div class="how">
+      <div data-reveal="flip" style="--d:0.00s"><b>1. Pick your flavours</b>Add as many tubes as you like, in any mix of flavours.</div>
+      <div data-reveal="flip" style="--d:0.15s"><b>2. Pay securely</b>Choose Visa, Mastercard, MTN MoMo or Airtel Money at checkout.</div>
+      <div data-reveal="flip" style="--d:0.30s"><b>3. We deliver</b>You get a confirmation and we arrange delivery to you.</div>
+    </div>
+  </section>
+  <section class="wrap" id="team">
+    <h2 data-reveal="wipe">Meet the team</h2>
+    <p class="sub" data-reveal="rise">The people who make, advise on and deliver your ointment.</p>
+    <div class="team">
+      <article class="member lead" data-reveal="wipe" style="--d:0.0s"><div class="avatar">CE</div><small>Chief executive officer (CEO)</small><h3>Your name here</h3><p>Leads the company, sets its direction and builds partnerships with pharmacies and clinics.</p></article>
+      <article class="member lead" data-reveal="wipe" style="--d:0.1s"><div class="avatar">HC</div><small>Head consultant</small><h3>Your name here</h3><p>Runs scar consultations and decides which flavour and routine suits each client.</p></article>
+      <article class="member " data-reveal="wipe" style="--d:0.2s"><div class="avatar">SC</div><small>Skin care specialist</small><h3>Your name here</h3><p>A qualified pharmacist or dermatology nurse who checks product safety and advises on sensitive cases.</p></article>
+      <article class="member " data-reveal="wipe" style="--d:0.3s"><div class="avatar">CC</div><small>Customer care lead</small><h3>Your name here</h3><p>Answers WhatsApp, phone and email questions and follows up after every consultation.</p></article>
+      <article class="member " data-reveal="wipe" style="--d:0.4s"><div class="avatar">OP</div><small>Orders &amp; delivery coordinator</small><h3>Your name here</h3><p>Packs orders, tracks payments and arranges delivery across Kampala.</p></article>
+      <article class="member " data-reveal="wipe" style="--d:0.5s"><div class="avatar">MK</div><small>Marketing &amp; social media</small><h3>Your name here</h3><p>Shares skin care tips, client stories and new flavours online.</p></article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <strong>Glow&amp;Co</strong> · Kampala, Uganda<br>
+    <span>Phone / WhatsApp: <a href="https://wa.me/256700000000">+256 700 000 000</a> · Email: hello@yourshop.example</span>
+    <div class="pay-badges">
+      <span class="badge visa">VISA</span><span class="badge mc">Mastercard</span>
+      <span class="badge mtn">MTN MoMo</span><span class="badge airtel">Airtel Money</span>
+    </div>
+    <small>Refunds: unopened products can be returned within 7 days. Edit this policy to match your business.</small>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart">
+  <header><strong>Your cart</strong><button class="x" id="closeCart" aria-label="Close">×</button></header>
+  <div class="items" id="items"></div>
+  <div class="success" id="success"><h3>Thank you! 🎉</h3><p>Your payment was received. We'll contact you shortly about delivery.</p></div>
+  <div class="checkout" id="checkout">
+    <div class="total"><span>Total</span><span id="total">UGX 0</span></div>
+    <input id="cName" placeholder="Full name" autocomplete="name">
+    <input id="cPhone" placeholder="Phone number (e.g. 0772 123456)" inputmode="tel" autocomplete="tel">
+    <input id="cEmail" placeholder="Email" type="email" autocomplete="email">
+    <input id="cAddr" placeholder="Delivery address / area" autocomplete="street-address">
+    <button class="btn" id="payBtn">Pay now</button>
+    <div class="pay-badges" style="justify-content:center;margin:0"><span class="badge visa">VISA</span><span class="badge mc">Mastercard</span><span class="badge mtn">MTN</span><span class="badge airtel">Airtel</span></div>
+    <div class="note">Payments are processed securely by our payment partner. We never see your card or PIN.</div>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script src="https://checkout.flutterwave.com/v3.js"></script>
+<script>
+const CONFIG = {
+  FLW_PUBLIC_KEY: "",
+  PROVIDER: "flutterwave",
+  CURRENCY: "UGX",
+  BUSINESS_NAME: "Glow&Co",
+  LOGO_URL: "",
+  DELIVERY_FEE: 0
+};
+
+const PRODUCTS = [
+  {id:1, name:"Soothing Ointment: Lavender", cat:"Ointment", price:25000, emoji:"💜", bg:"#e8eefb", desc:"Calm, floral lavender flavour."},
+  {id:2, name:"Soothing Ointment: Mint", cat:"Ointment", price:25000, emoji:"🌿", bg:"#dff3ee", desc:"Fresh, cooling mint flavour."},
+  {id:3, name:"Soothing Ointment: Vanilla", cat:"Ointment", price:25000, emoji:"🍦", bg:"#eaf6fd", desc:"Soft, sweet vanilla flavour."},
+  {id:4, name:"Soothing Ointment: Honey", cat:"Ointment", price:25000, emoji:"🍯", bg:"#dcecf9", desc:"Warm, golden honey flavour."},
+  {id:5, name:"Soothing Ointment: Coconut", cat:"Ointment", price:25000, emoji:"🥥", bg:"#e4f1fb", desc:"Creamy, tropical coconut flavour."},
+  {id:6, name:"Soothing Ointment: Citrus", cat:"Ointment", price:25000, emoji:"🍊", bg:"#d3e6f6", desc:"Bright, zesty citrus flavour."}
+];
+
+const $ = id => document.getElementById(id);
+const fmt = n => CONFIG.CURRENCY + " " + n.toLocaleString("en-US");
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem("cart") || "{}"); } catch(e){}
+Object.keys(cart).forEach(id => { if(!PRODUCTS.some(p => p.id == id)) delete cart[id]; });
+let activeCat = "All";
+
+function save(){ try{ localStorage.setItem("cart", JSON.stringify(cart)); }catch(e){} }
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),1800); }
+
+function renderFilters(){
+  const cats = ["All", ...new Set(PRODUCTS.map(p=>p.cat))];
+  if(cats.length <= 2){ $("filters").innerHTML = ""; $("filters").style.display = "none"; return; }
+  $("filters").style.display = "";
+  $("filters").innerHTML = cats.map(c=>`<button class="chip ${c===activeCat?"on":""}" data-cat="${c}">${c}</button>`).join("");
+  $("filters").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;renderFilters();renderGrid();});
+}
+function renderGrid(){
+  const list = PRODUCTS.filter(p=>activeCat=== "All"||p.cat===activeCat);
+  $("grid").innerHTML = list.map((p,i)=>`
+    <article class="card" data-reveal="rise" style="--d:${(i%4)*80}ms">
+      <div class="thumb" style="background:${p.bg}">${p.emoji}</div>
+      <div class="body">
+        <h3>${p.name}</h3><div class="desc">${p.desc}</div>
+        <div class="price">${fmt(p.price)}</div>
+        <button class="add" data-id="${p.id}">Add to cart</button>
+      </div>
+    </article>`).join("");
+  $("grid").querySelectorAll(".add").forEach(b=>b.onclick=()=>add(+b.dataset.id));
+  if(window.observeReveal) observeReveal($("grid"));
+}
+function add(id){ cart[id]=(cart[id]||0)+1; save(); renderCart(); toast("Added to cart"); }
+function setQty(id,q){ if(q<=0) delete cart[id]; else cart[id]=q; save(); renderCart(); }
+function subtotal(){ return Object.entries(cart).reduce((s,[id,q])=>s+PRODUCTS.find(p=>p.id==id).price*q,0); }
+function total(){ return subtotal() ? subtotal()+CONFIG.DELIVERY_FEE : 0; }
+
+function renderCart(){
+  const entries = Object.entries(cart);
+  $("cartCount").textContent = entries.reduce((s,[,q])=>s+q,0);
+  $("items").innerHTML = entries.length ? entries.map(([id,q])=>{
+    const p = PRODUCTS.find(x=>x.id==id);
+    return `<div class="line"><div class="em">${p.emoji}</div>
+      <div class="meta"><div>${p.name}</div><small>${fmt(p.price)}</small></div>
+      <div class="qty"><button data-d="-1" data-id="${id}">−</button><span>${q}</span><button data-d="1" data-id="${id}">+</button></div>
+      <button class="x" data-rm="${id}" aria-label="Remove">×</button></div>`;
+  }).join("") : `<div class="empty">Your cart is empty.</div>`;
+  $("items").querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>setQty(+b.dataset.id,(cart[b.dataset.id]||0)+ +b.dataset.d));
+  $("items").querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>setQty(+b.dataset.rm,0));
+  $("total").textContent = fmt(total());
+  $("payBtn").disabled = !entries.length;
+  $("payBtn").style.opacity = entries.length ? 1 : .5;
+}
+
+function openCart(){
+  $("items").style.display=""; $("checkout").style.display=""; $("success").style.display="none";
+  $("drawer").classList.add("open"); $("overlay").classList.add("open"); document.body.classList.add("lock");
+}
+function closeCart(){ $("drawer").classList.remove("open"); $("overlay").classList.remove("open"); document.body.classList.remove("lock"); }
+document.addEventListener("keydown", e => { if(e.key=== "Escape") closeCart(); });
+$("openCart").onclick = openCart; $("closeCart").onclick = closeCart; $("overlay").onclick = closeCart;
+
+function showSuccess(){
+  cart = {}; save(); renderCart();
+  $("items").style.display="none"; $("checkout").style.display="none"; $("success").style.display="block";
+}
+
+$("payBtn").onclick = () => {
+  const name=$("cName").value.trim(), phone=$("cPhone").value.trim(), email=$("cEmail").value.trim(), addr=$("cAddr").value.trim();
+  if(!name||!phone||!email||!addr){ toast("Please fill in all your details"); return; }
+  if(!/^\S+@\S+\.\S+$/.test(email)){ toast("Enter a valid email"); return; }
+
+  const amount = total();
+  const txRef = "ORD-" + Date.now();
+  const order = { txRef, amount, items: Object.entries(cart).map(([id,q])=>({id:+id, qty:q})), customer:{name,phone,email,addr} };
+
+  if(CONFIG.PROVIDER === "pesapal"){
+    $("payBtn").disabled = true; $("payBtn").textContent = "Redirecting…";
+    fetch("/api/checkout", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(order) })
+      .then(r => r.json())
+      .then(d => { if(d.redirect_url){ location.href = d.redirect_url; } else { throw new Error(d.error || "failed"); } })
+      .catch(() => { toast("Could not start payment. Please try again."); $("payBtn").disabled = false; $("payBtn").textContent = "Pay now"; });
+    return;
+  }
+
+  if(!CONFIG.FLW_PUBLIC_KEY){
+    console.log("Demo order (no payment taken):", order);
+    alert("Demo mode: no payment was taken.\n\nAdd your Flutterwave public key in CONFIG.FLW_PUBLIC_KEY to accept real payments.\n\nOrder total: " + fmt(amount));
+    return;
+  }
+
+  FlutterwaveCheckout({
+    public_key: CONFIG.FLW_PUBLIC_KEY,
+    tx_ref: txRef,
+    amount: amount,
+    currency: CONFIG.CURRENCY,
+    payment_options: "card, mobilemoneyuganda",
+    customer: { email, phone_number: phone, name },
+    meta: { address: addr, items: JSON.stringify(order.items) },
+    customizations: { title: CONFIG.BUSINESS_NAME, description: "Ointment order", logo: CONFIG.LOGO_URL },
+    callback: function(resp){ if(resp.status === "successful" || resp.status === "completed"){ showSuccess(); } },
+    onclose: function(){ }
+  });
+};
+
+renderFilters(); renderGrid(); renderCart();
+
+(function(){
+  const ref = new URLSearchParams(location.search).get("ref");
+  if(!ref) return;
+  fetch("/api/order-status?ref=" + encodeURIComponent(ref)).then(r => r.json()).then(d => {
+    history.replaceState(null, "", location.pathname);
+    openCart();
+    if(d.status === "PAID") showSuccess();
+    else toast(d.status === "PENDING" ? "Payment is still processing. We'll confirm shortly." : "Payment was not completed.");
+  }).catch(() => {});
+})();
+
+(function(){
+  const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+    if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+  }), {threshold:.15, rootMargin:"0px 0px -8% 0px"}) : null;
+  window.observeReveal = root => root.querySelectorAll("[data-reveal]:not(.in)").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+  observeReveal(document);
+  let busy = false;
+  const h = document.documentElement;
+  const update = () => { h.style.setProperty("--p", h.scrollTop / ((h.scrollHeight - h.clientHeight) || 1)); busy = false; };
+  addEventListener("scroll", () => { if(!busy){ busy = true; requestAnimationFrame(update); } }, {passive:true});
+  update();
+})();
+</script>
+</body>
+</html>
